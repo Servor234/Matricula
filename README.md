@@ -483,16 +483,13 @@ sistema-matriculas/
 
 Projeto desenvolvido por:
 
-- **[Nome do integrante 1]**
-- **[Nome do integrante 2]**
-- **[Nome do integrante 3]**
-- **[Nome do integrante 4]**
+- **Renato Teixeira Miranda Guimarães**
 
-Instituição: **[Nome da instituição]**
+Instituição: **Pontificia Universidade Catolica de Minas Gerais**
 
-Disciplina: **[Nome da disciplina]**
+Disciplina: **Desenvolvimento de interfaces web**
 
-Professor: **[Nome do professor]**
+Professor: **João Paulo Carneiro Aramuni**
 
 ---
 
