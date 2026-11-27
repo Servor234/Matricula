@@ -1,77 +1,77 @@
-# 🎓 Sistema de Matrículas
+# 🎓 Sistema de Matrículas 👨‍💻
 
-> Sistema web para gerenciamento do processo de matrícula acadêmica, permitindo que alunos selecionem disciplinas, acompanhem suas solicitações e consultem informações acadêmicas, enquanto professores e secretários acessam funcionalidades específicas de seus perfis.
+> Sistema web para gerenciamento do processo de matrícula acadêmica, permitindo que alunos organizem suas escolhas de disciplinas, professores acompanhem suas turmas e administradores gerenciem cursos, disciplinas, períodos acadêmicos e vagas.
+
+---
+
+
+## 🚧 Status do Projeto
+
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap">
+  <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase">
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
+</p>
+
+---
+
+## 📚 Índice
+
+- [Sobre o Projeto](#-sobre-o-projeto)
+- [Funcionalidades Principais](#-funcionalidades-principais)
+- [Histórias de Usuário](#-histórias-de-usuário)
+- [Tecnologias Utilizadas](#-tecnologias-utilizadas)
+- [Arquitetura](#-arquitetura)
+  - [Organização das responsabilidades](#organização-das-responsabilidades)
+  - [Fluxo de funcionamento](#fluxo-de-funcionamento)
+  - [Estrutura de diretórios](#estrutura-de-diretórios)
+- [Instalação e Execução](#-instalação-e-execução)
+  - [Pré-requisitos](#pré-requisitos)
+  - [Clonar o repositório](#1-clonar-o-repositório)
+  - [Executar o projeto](#5-executar-o-projeto)
+  - [Variáveis de Ambiente e Configurações](#-variáveis-de-ambiente-e-configurações)
+  - [Instalação de Dependências](#-instalação-de-dependências)
+  - [Inicialização do Banco de Dados](#-inicialização-do-banco-de-dados)
+- [Deploy](#-deploy)
+- [Estrutura de Pastas](#-estrutura-de-pastas)
+- [Demonstração](#-demonstração)
+- [Testes](#-testes)
+- [Documentações Utilizadas](#-documentações-utilizadas)
+- [Autores](#-autores)
+- [Agradecimentos](#-agradecimentos)
+- [Licença](#-licença)
 
 ---
 
 ## 📌 Sobre o Projeto
 
-O **Sistema de Matrículas** é uma aplicação web desenvolvida para digitalizar e simplificar o processo de matrícula em disciplinas de uma instituição de ensino.
+O **Sistema de Matrículas** foi desenvolvido com o objetivo de digitalizar e simplificar o processo de matrícula em disciplinas de uma instituição de ensino.
 
-A plataforma permite que os alunos organizem suas preferências de disciplinas, realizem solicitações de matrícula, acompanhem o status de suas inscrições e consultem notificações. Além disso, disponibiliza funcionalidades administrativas para gerenciamento de cursos, disciplinas, períodos acadêmicos, vagas e matrículas.
+A plataforma permite que os alunos consultem as disciplinas disponíveis, organizem suas preferências entre disciplinas prioritárias e alternativas, realizem suas escolhas e acompanhem as informações relacionadas às suas matrículas.
 
-O sistema utiliza controle de acesso baseado em perfis, garantindo que alunos, professores e secretários tenham acesso às funcionalidades correspondentes às suas responsabilidades.
+Além disso, disponibiliza funcionalidades administrativas para gerenciamento de cursos, disciplinas, períodos acadêmicos e vagas, assim como funcionalidades destinadas aos professores, permitindo o acompanhamento das disciplinas sob sua responsabilidade.
+
+O sistema utiliza tecnologias web integradas ao Supabase, que fornece serviços de autenticação, banco de dados relacional e mecanismos de segurança para controle de acesso às informações.
 
 O projeto foi desenvolvido como atividade acadêmica, aplicando conceitos de desenvolvimento web, banco de dados relacional, autenticação, autorização e engenharia de software.
 
 ---
 
-## 🎯 Objetivos
+## ✨ Funcionalidades Principais
 
-- Digitalizar e centralizar o processo de matrícula acadêmica.
-- Facilitar a escolha e organização de disciplinas pelos alunos.
-- Automatizar o controle de vagas e regras de matrícula.
-- Simplificar o gerenciamento acadêmico realizado pela secretaria.
-- Permitir o acompanhamento das disciplinas pelos professores.
-- Garantir segurança e integridade dos dados.
-- Reduzir inconsistências e processos manuais.
-
----
-
-## 🚀 Funcionalidades
-
-### 👨‍🎓 Aluno
-
-- Autenticação e acesso à plataforma.
-- Consulta de cursos, disciplinas e períodos acadêmicos.
-- Seleção de até 4 disciplinas prioritárias.
-- Seleção de até 2 disciplinas alternativas.
-- Realização e acompanhamento de solicitações de matrícula.
-- Consulta às disciplinas matriculadas.
-- Cancelamento de matrículas conforme as regras do sistema.
-- Consulta de notificações relacionadas às matrículas.
-- Acompanhamento de notificações financeiras simuladas.
-
-### 👨‍🏫 Professor
-
-- Acesso às funcionalidades destinadas ao perfil docente.
-- Consulta às disciplinas atribuídas.
-- Visualização das informações das disciplinas.
-- Consulta aos alunos matriculados nas disciplinas sob sua responsabilidade.
-
-### 🏢 Secretaria
-
-- Gerenciamento de cursos.
-- Cadastro e gerenciamento de disciplinas.
-- Gerenciamento de períodos acadêmicos.
-- Controle do período de matrícula.
-- Gerenciamento e acompanhamento das solicitações.
-- Ativação e cancelamento de matrículas.
-- Associação de professores às disciplinas.
-- Controle da capacidade de vagas.
-- Consulta às informações acadêmicas.
-
-### ⚙️ Sistema
-
-- Controle de acesso por perfil de usuário.
-- Validação das regras de matrícula.
-- Controle de capacidade das disciplinas.
-- Processamento das solicitações e alternativas.
-- Controle de período letivo e prazos.
-- Geração de notificações simuladas.
-- Aplicação das regras de encerramento de disciplinas.
-- Persistência de dados em banco relacional.
-- Proteção de dados por políticas de segurança.
+- **Autenticação:** cadastro, login e controle de sessão dos usuários.
+- **Gerenciamento de matrículas:** seleção de disciplinas prioritárias e alternativas.
+- **Controle de vagas:** gerenciamento da capacidade máxima das disciplinas.
+- **Gerenciamento acadêmico:** cadastro de cursos, disciplinas e períodos letivos.
+- **Controle de períodos:** ativação e encerramento de períodos acadêmicos.
+- **Acompanhamento docente:** consulta às disciplinas e alunos matriculados.
+- **Controle administrativo:** gerenciamento das informações acadêmicas.
+- **Notificações simuladas:** registro de eventos relacionados às matrículas.
+- **Segurança:** controle de acesso por perfil e políticas de segurança no banco de dados.
 
 ---
 
@@ -79,219 +79,151 @@ O projeto foi desenvolvido como atividade acadêmica, aplicando conceitos de des
 
 As histórias de usuário representam as funcionalidades do sistema a partir da perspectiva de seus usuários e dos comportamentos esperados da aplicação.
 
-### Aluno
+### 👨‍🎓 Aluno
 
 | ID | História de usuário |
 |---|---|
 | HU01 | Como aluno, quero realizar login no sistema para acessar minhas funcionalidades. |
-| HU02 | Como aluno, quero consultar as disciplinas disponíveis para conhecer as opções de matrícula. |
+| HU02 | Como aluno, quero consultar as disciplinas disponíveis no semestre ativo para conhecer as opções de matrícula. |
 | HU03 | Como aluno, quero selecionar até 4 disciplinas prioritárias e 2 alternativas para organizar minhas preferências. |
-| HU04 | Como aluno, quero confirmar minhas escolhas durante o período de matrícula para solicitar minha inscrição nas disciplinas. |
-| HU05 | Como aluno, quero visualizar minhas disciplinas matriculadas e o status de cada solicitação. |
-| HU06 | Como aluno, quero cancelar minha matrícula dentro das condições estabelecidas para liberar minha vaga. |
-| HU07 | Como aluno, quero consultar notificações relacionadas às minhas matrículas e cobranças simuladas. |
+| HU04 | Como aluno, quero registrar cada disciplina escolhida como prioridade ou alternativa para organizar minhas opções de matrícula. |
+| HU05 | Como aluno, quero consultar minhas escolhas registradas no semestre ativo para acompanhar as disciplinas selecionadas. |
+| HU06 | Como aluno, quero cancelar uma escolha registrada para remover uma disciplina das minhas opções de matrícula. |
 
-### Professor
+### 👨‍🏫 Professor
 
 | ID | História de usuário |
 |---|---|
 | HU08 | Como professor, quero visualizar as disciplinas sob minha responsabilidade para acompanhar minhas turmas. |
 | HU09 | Como professor, quero visualizar os alunos matriculados em minhas disciplinas para acompanhar a composição das turmas. |
 
-### Secretaria
+### 🏢 Secretaria
 
 | ID | História de usuário |
 |---|---|
-| HU10 | Como secretário, quero cadastrar e gerenciar cursos para manter a estrutura acadêmica atualizada. |
-| HU11 | Como secretário, quero cadastrar, editar e disponibilizar disciplinas para o processo de matrícula. |
+| HU10 | Como secretário, quero cadastrar cursos para manter a estrutura acadêmica atualizada. |
+| HU11 | Como secretário, quero cadastrar disciplinas para disponibilizá-las no processo de matrícula. |
 | HU12 | Como secretário, quero configurar períodos letivos e prazos de matrícula para controlar o calendário acadêmico. |
-| HU13 | Como secretário, quero consultar, ativar e cancelar matrículas para administrar o processo. |
+| HU13 | Como secretário, quero consultar as informações das matrículas para acompanhar o processo de inscrição dos alunos. |
 | HU14 | Como secretário, quero associar professores às disciplinas para definir os responsáveis pelas turmas. |
 | HU15 | Como secretário, quero controlar a quantidade de vagas das disciplinas para evitar exceder a capacidade máxima. |
-| HU16 | Como secretário, quero identificar disciplinas com quantidade insuficiente de alunos para aplicar as regras de encerramento. |
+| HU16 | Como secretário, quero encerrar o período de matrícula e identificar disciplinas com quantidade insuficiente de alunos para aplicar as regras de encerramento. |
 
-### Regras e funcionalidades automatizadas
+### ⚙️ Regras e funcionalidades automatizadas
 
 | ID | História de usuário |
 |---|---|
 | HU17 | Como sistema, quero impedir matrículas que excedam o limite de vagas para garantir a capacidade das turmas. |
-| HU18 | Como sistema, quero controlar matrículas e cancelamentos conforme os períodos autorizados para respeitar o calendário acadêmico. |
-| HU19 | Como sistema, quero processar as disciplinas alternativas conforme as regras de matrícula para atender às preferências dos alunos. |
-| HU20 | Como sistema, quero gerar notificações financeiras simuladas para informar o aluno sobre eventos relacionados às suas matrículas. |
+| HU18 | Como sistema, quero validar as matrículas conforme o período acadêmico ativo e as datas autorizadas para respeitar o calendário acadêmico. |
+| HU19 | Como sistema, quero registrar disciplinas alternativas conforme as escolhas dos alunos para organizar suas opções de matrícula. |
+| HU20 | Como sistema, quero gerar notificações financeiras simuladas para registrar eventos relacionados às matrículas. |
 | HU21 | Como sistema, quero restringir o acesso às funcionalidades conforme o perfil do usuário para proteger os dados acadêmicos. |
 
 ---
 
-## 📐 Regras de Negócio
+## 🛠 Tecnologias Utilizadas
 
-O funcionamento do sistema é baseado nas seguintes regras:
+### 💻 Front-end
 
-| Regra | Descrição |
+- **HTML5:** estruturação das páginas e dos componentes.
+- **CSS3:** estilização, posicionamento dos elementos e responsividade.
+- **JavaScript:** manipulação do DOM, gerenciamento de eventos, validações e comunicação com o banco de dados.
+- **Bootstrap 5:** construção de componentes visuais e interfaces responsivas.
+
+### 🗄️ Back-end e Banco de Dados
+
+- **Supabase:** plataforma backend utilizada para disponibilizar serviços de autenticação e banco de dados.
+- **PostgreSQL:** armazenamento relacional das informações acadêmicas.
+- **Supabase Auth:** autenticação e gerenciamento de sessões dos usuários.
+- **Supabase RLS:** controle de acesso aos registros do banco de dados.
+- **Triggers:** automatização de operações e atualização de informações.
+- **Functions:** implementação de regras e operações diretamente no banco de dados.
+- **supabase-js:** biblioteca responsável pela comunicação entre o frontend e o Supabase.
+
+### 🧰 Ferramentas de Desenvolvimento
+
+- **Visual Studio Code:** edição e manutenção dos arquivos.
+- **Git:** controle de versão.
+- **GitHub:** hospedagem do código-fonte e documentação.
+- **Supabase Dashboard:** gerenciamento do banco de dados, autenticação e configurações.
+- **Navegador Web:** execução e testes da aplicação.
+
+---
+
+## 🏗 Arquitetura
+
+O projeto segue uma arquitetura web composta por páginas HTML, folhas de estilo CSS e arquivos JavaScript responsáveis pela interação com os usuários e pela comunicação com os serviços disponibilizados pelo Supabase.
+
+### Organização das responsabilidades
+
+| Componente | Responsabilidade |
 |---|---|
-| RN01 | O aluno pode selecionar até 4 disciplinas prioritárias. |
-| RN02 | O aluno pode selecionar até 2 disciplinas alternativas. |
-| RN03 | Cada disciplina possui capacidade máxima de 60 alunos. |
-| RN04 | Matrículas e cancelamentos devem respeitar as condições e períodos estabelecidos. |
-| RN05 | A matrícula depende da disponibilidade de vagas e das regras de processamento. |
-| RN06 | Disciplinas com menos de 3 alunos matriculados podem ser canceladas conforme a regra de encerramento do período. |
-| RN07 | O acesso às funcionalidades é condicionado ao perfil do usuário autenticado. |
-| RN08 | O gerenciamento de cursos, disciplinas e períodos acadêmicos é realizado pelo perfil administrativo. |
-| RN09 | As notificações financeiras são simuladas, não constituindo integração com sistemas reais de pagamento. |
-| RN10 | O professor possui acesso às informações acadêmicas relacionadas às disciplinas sob sua responsabilidade. |
+| HTML | Define a estrutura das interfaces e componentes da aplicação. |
+| CSS | Controla o layout, cores, tipografia e apresentação visual. |
+| JavaScript | Implementa as interações, validações e comunicação com os serviços. |
+| Bootstrap | Auxilia na construção de interfaces responsivas. |
+| Supabase Client | Realiza a comunicação entre a aplicação e o backend. |
+| Supabase Auth | Gerencia autenticação e sessões. |
+| PostgreSQL | Armazena os dados acadêmicos e registros de matrícula. |
+| RLS | Controla o acesso aos registros conforme as permissões do usuário. |
+| Triggers | Automatizam operações relacionadas à integridade e atualização dos dados. |
+| Functions | Implementam operações e regras de negócio no banco de dados. |
+
+### Fluxo de funcionamento
+
+1. O navegador carrega a estrutura HTML da aplicação.
+2. Os arquivos CSS definem a apresentação visual dos elementos.
+3. O JavaScript configura eventos, navegação e funcionalidades.
+4. O usuário realiza autenticação por meio do Supabase Auth.
+5. O frontend comunica-se com o Supabase Client.
+6. As operações são realizadas no banco de dados PostgreSQL.
+7. As políticas RLS verificam as permissões de acesso.
+8. Triggers e Functions executam operações automatizadas.
+9. Os resultados são apresentados na interface conforme o perfil do usuário.
+
+### Estrutura de diretórios
+
+A estrutura do projeto está organizada de maneira a separar os arquivos de interface, lógica, configuração, banco de dados e documentação.
+
+```text
+Matricula/
+├── index.html
+├── README.md
+├── .gitignore
+│
+├── css/
+│   └── styles.css
+│
+├── js/
+│   ├── admin.js
+│   ├── app.js
+│   ├── auth.js
+│   ├── config.js
+│   ├── professor.js
+│   ├── student.js
+│   ├── supabase-client.js
+│   └── ui.js
+│
+├── sql/
+│   └── schema.sql
+│
+└── docs/
+    ├── diagrama-casos-de-uso.pdf
+    └── diagrama-de-classes.pdf
+```
 
 ---
 
-## 🏗️ Arquitetura da Solução
-
-O sistema utiliza uma arquitetura web com frontend integrado aos serviços do Supabase.
-
-<pre>
-┌──────────────────────────────────────────────┐
-│                  USUÁRIOS                   │
-│                                              │
-│       Aluno       Professor      Secretaria  │
-└──────────────────────┬───────────────────────┘
-                       │
-                       ▼
-┌──────────────────────────────────────────────┐
-│                 FRONTEND                     │
-│                                              │
-│          HTML5 · CSS3 · JavaScript           │
-│                 Bootstrap 5                  │
-│                                              │
-│     Interfaces · Validações · Navegação      │
-└──────────────────────┬───────────────────────┘
-                       │
-                       ▼
-┌──────────────────────────────────────────────┐
-│              SUPABASE CLIENT                 │
-│                                              │
-│                supabase-js                  │
-└──────────────────────┬───────────────────────┘
-                       │
-                       ▼
-┌──────────────────────────────────────────────┐
-│                  SUPABASE                    │
-│                                              │
-│  ┌────────────────┐  ┌────────────────────┐  │
-│  │ Supabase Auth  │  │ PostgreSQL         │  │
-│  │                │  │                    │  │
-│  │ Autenticação   │  │ Dados acadêmicos   │  │
-│  │ Sessões        │  │ Matrículas         │  │
-│  └────────────────┘  └────────────────────┘  │
-│                                              │
-│       RLS · Triggers · Functions             │
-└──────────────────────────────────────────────┘
-</pre>
-
-### Componentes
-
-**Frontend**
-- Responsável pela interface e interação com os usuários.
-- Apresenta as funcionalidades conforme o perfil autenticado.
-- Realiza validações de entrada e comunicação com os serviços.
-
-**Supabase Auth**
-- Gerenciamento de autenticação.
-- Controle de sessão.
-- Identificação do usuário autenticado.
-
-**PostgreSQL**
-- Armazenamento dos dados acadêmicos.
-- Persistência de matrículas, cursos, disciplinas e notificações.
-- Aplicação de restrições e integridade dos dados.
-
-**Row Level Security (RLS)**
-- Restrição de acesso aos registros.
-- Proteção de dados conforme o usuário autenticado e suas permissões.
-
-**Triggers e Functions**
-- Automatização de regras de negócio.
-- Execução de operações relacionadas ao processamento das matrículas e integridade dos dados.
-
----
-
-## 🛠️ Tecnologias Utilizadas
-
-### Frontend
-
-| Tecnologia | Finalidade |
-|---|---|
-| HTML5 | Estrutura das páginas |
-| CSS3 | Estilização das interfaces |
-| JavaScript | Lógica e interatividade |
-| Bootstrap 5 | Componentes responsivos e layout |
-
-### Backend e Banco de Dados
-
-| Tecnologia | Finalidade |
-|---|---|
-| Supabase | Plataforma backend |
-| PostgreSQL | Banco de dados relacional |
-| Supabase Auth | Autenticação |
-| Supabase RLS | Controle de acesso aos dados |
-| Triggers | Automatização de operações |
-| Functions | Regras e operações no banco |
-| supabase-js | Comunicação entre frontend e Supabase |
-
----
-
-## 🗄️ Banco de Dados
-
-O banco de dados foi desenvolvido utilizando PostgreSQL através do Supabase.
-
-### Principais entidades
-
-| Entidade | Descrição |
-|---|---|
-| `profiles` | Informações complementares dos usuários e seus perfis. |
-| `courses` | Cursos oferecidos pela instituição. |
-| `terms` | Períodos ou semestres acadêmicos. |
-| `subjects` | Disciplinas e informações de oferta, vagas e professores. |
-| `enrollments` | Solicitações e registros de matrícula dos alunos. |
-| `billing_notifications` | Notificações relacionadas às cobranças simuladas. |
-
-### Relacionamentos
-
-O banco de dados permite relacionar:
-
-- Usuários aos seus perfis e permissões.
-- Cursos às disciplinas oferecidas.
-- Períodos acadêmicos às ofertas de disciplinas.
-- Alunos às respectivas matrículas.
-- Professores às disciplinas sob sua responsabilidade.
-- Matrículas às notificações relacionadas.
-
-A estrutura utiliza chaves primárias, chaves estrangeiras, restrições e mecanismos de segurança para garantir a integridade das informações.
-
----
-
-## 🔐 Segurança
-
-A segurança da aplicação é baseada nos recursos disponibilizados pelo Supabase e nas regras implementadas no banco de dados.
-
-- Autenticação de usuários.
-- Controle de acesso conforme perfil.
-- Políticas de Row Level Security (RLS).
-- Restrição de acesso aos dados acadêmicos.
-- Validação de operações no banco de dados.
-- Proteção de operações administrativas.
-- Uso da chave pública apropriada para acesso pelo frontend.
-
-> A chave `service_role` do Supabase não deve ser exposta no frontend, pois possui privilégios elevados e pode contornar as políticas de segurança.
-
----
-
-## 💻 Como Executar o Projeto
+## 🚀 Instalação e Execução
 
 ### Pré-requisitos
 
-- Navegador web atualizado.
+- Navegador atualizado, como Google Chrome, Microsoft Edge ou Firefox.
 - Git.
 - Conta no Supabase.
 - Projeto Supabase configurado.
-- Editor de código (recomendado: Visual Studio Code).
-- Extensão Live Server ou servidor HTTP local.
+- Visual Studio Code (opcional).
+- Extensão Live Server (opcional, recomendada para execução local).
 
 ### 1. Clonar o repositório
 
@@ -302,205 +234,309 @@ git clone URL_DO_REPOSITORIO
 Entre na pasta do projeto:
 
 ```bash
-cd sistema-matriculas
+cd Matricula
 ```
 
 ### 2. Configurar o Supabase
 
-Crie um projeto no Supabase ou utilize o projeto já configurado.
+Crie um projeto no Supabase ou utilize o projeto previamente configurado.
 
 Obtenha as credenciais de conexão:
 
-- URL do projeto.
-- Chave pública (Publishable Key ou anon key, conforme a configuração).
+| Configuração | Descrição |
+|---|---|
+| `SUPABASE_URL` | URL do projeto Supabase. |
+| `SUPABASE_ANON_KEY` | Chave pública utilizada pelo frontend. |
 
 ### 3. Configurar o banco de dados
 
 Acesse o painel do Supabase e abra o **SQL Editor**.
 
-Execute os scripts SQL disponibilizados no repositório para criar:
-
-- Tabelas.
-- Relacionamentos.
-- Restrições.
-- Políticas de segurança.
-- Triggers.
-- Functions.
-- Dados iniciais, quando aplicável.
-
-Scripts de banco de dados:
+Execute o script SQL disponibilizado no repositório:
 
 ```text
-database/
-├── ddl.sql
-└── dml.sql
+sql/
+└── schema.sql
 ```
 
-> Os nomes dos arquivos podem ser ajustados conforme a estrutura real do repositório.
+O script contém a estrutura do banco de dados, incluindo tabelas, relacionamentos, restrições, políticas de segurança, triggers e funções utilizadas pelo sistema.
 
 ### 4. Configurar a conexão
 
-Configure a URL e a chave pública do Supabase no arquivo de configuração utilizado pelo frontend.
+Configure a URL e a chave pública do Supabase no arquivo de configuração utilizado pelo frontend:
 
-Exemplo:
-
-```javascript
-const SUPABASE_URL = "SUA_URL_SUPABASE";
-const SUPABASE_ANON_KEY = "SUA_CHAVE_PUBLICA";
+```text
+js/config.js
 ```
 
-A inicialização do cliente pode ser realizada utilizando o `supabase-js`:
+Utilize as credenciais correspondentes ao seu projeto.
 
-```javascript
-const supabase = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
-);
-```
+> **Atenção:** não exponha credenciais privadas ou a chave `service_role` no frontend.
 
-> Adapte o exemplo ao método de importação e inicialização utilizado pelo projeto.
+### 5. Executar o projeto
 
-### 5. Executar a aplicação
+**Opção A — Utilizando o Live Server**
 
-Utilize o Live Server no Visual Studio Code ou outro servidor HTTP local.
+1. Abra a pasta do projeto no Visual Studio Code.
+2. Instale a extensão Live Server, caso ainda não esteja instalada.
+3. Abra o arquivo `index.html`.
+4. Clique com o botão direito e selecione **Open with Live Server**.
 
-Alternativamente, caso tenha Python instalado:
+**Opção B — Utilizando Python**
+
+Caso tenha Python instalado, execute:
 
 ```bash
 python -m http.server 5500
 ```
 
-Acesse:
+Acesse no navegador:
 
 ```text
 http://localhost:5500
 ```
 
-Não é recomendado abrir diretamente os arquivos utilizando `file://`, pois determinadas funcionalidades JavaScript e integrações podem exigir um servidor HTTP.
+> Não é recomendado abrir diretamente os arquivos utilizando `file://`, pois determinadas funcionalidades JavaScript e integrações podem exigir um servidor HTTP local.
 
 ---
 
-## 🧪 Testes e Validação
+### 🔑 Variáveis de Ambiente e Configurações
 
-O funcionamento do sistema pode ser validado através dos seguintes cenários:
+O projeto utiliza JavaScript para configurar a conexão com o Supabase, responsável pela autenticação, persistência dos dados e execução das operações acadêmicas.
 
-| Cenário | Resultado esperado |
+### 1. Integração com o Supabase
+
+Para realizar a conexão com o Supabase, são necessários os seguintes dados:
+
+| Configuração | Descrição |
 |---|---|
-| Login de aluno | Acesso às funcionalidades do aluno. |
-| Login de professor | Acesso às funcionalidades docentes. |
-| Login de secretário | Acesso às funcionalidades administrativas. |
-| Seleção de disciplinas | Respeito ao limite de 4 prioridades e 2 alternativas. |
-| Matrícula em disciplina lotada | Impedimento de exceder a capacidade de 60 vagas. |
-| Matrícula fora do período | Operação impedida conforme as regras do sistema. |
-| Cancelamento de matrícula | Atualização do registro e disponibilidade da vaga, conforme regra. |
-| Processamento de alternativas | Aplicação das regras de seleção alternativas. |
-| Disciplina com menos de 3 alunos | Aplicação da regra de encerramento. |
-| Acesso a dados de outros usuários | Restrição conforme as políticas de segurança. |
-| Notificações | Exibição das notificações relacionadas ao usuário. |
+| `SUPABASE_URL` | Endereço do projeto Supabase. |
+| `SUPABASE_ANON_KEY` | Chave pública utilizada na comunicação com o Supabase. |
+
+Essas informações são obtidas no painel do projeto Supabase e utilizadas nos arquivos de configuração e inicialização do cliente.
+
+**Documentação oficial:** [Supabase Documentation](https://supabase.com/docs)
+
+### 2. Configuração do Cliente
+
+O cliente Supabase é inicializado por meio da biblioteca `supabase-js`, permitindo que os arquivos JavaScript realizem consultas, autenticação e operações de persistência.
+
+A configuração deve ser realizada no arquivo correspondente, respeitando a estrutura de inicialização utilizada pelo projeto.
+
+### 3. Segurança e Configuração
+
+- Não incluir senhas, tokens privados ou credenciais secretas no código-fonte.
+- Não versionar arquivos que contenham informações sensíveis.
+- Utilizar somente a chave pública apropriada no frontend.
+- Configurar corretamente as políticas de RLS.
+- Não disponibilizar a chave `service_role` no navegador.
+
+> **Observação:** como o projeto utiliza uma aplicação frontend estática, as credenciais públicas são utilizadas pelo cliente. A proteção dos dados deve ser garantida pelas políticas e restrições implementadas no Supabase.
 
 ---
 
-## 📷 Demonstração
+### 📦 Instalação de Dependências
 
-Adicione capturas de tela das principais interfaces do sistema.
+O projeto utiliza tecnologias frontend e bibliotecas disponibilizadas por meio de CDN, não sendo necessário utilizar gerenciadores de pacotes como NPM ou Yarn para a execução da estrutura atual.
 
-Sugestão de organização:
+As dependências utilizadas incluem:
 
-```text
-docs/
-└── assets/
-    ├── login.png
-    ├── dashboard-aluno.png
-    ├── matriculas.png
-    ├── disciplinas.png
-    └── dashboard-secretaria.png
-```
+- Bootstrap 5.
+- Biblioteca JavaScript do Supabase.
 
-Exemplo:
-
-```markdown
-![Tela de Login](docs/assets/login.png)
-```
+A conexão com os serviços externos exige acesso à internet.
 
 ---
 
-## 📂 Estrutura do Projeto
+### 💾 Inicialização do Banco de Dados
 
-Exemplo de organização dos arquivos:
+O projeto utiliza **PostgreSQL**, disponibilizado por meio do Supabase.
+
+A inicialização do banco é realizada pelo SQL Editor da plataforma.
+
+1. Acesse o projeto no Supabase.
+2. Abra o SQL Editor.
+3. Execute o script `sql/schema.sql`.
+4. Verifique a criação das tabelas e funções.
+5. Verifique as políticas de segurança.
+6. Configure o projeto para utilização pela aplicação.
+
+O banco de dados é hospedado e gerenciado pelo Supabase, portanto, não é necessário instalar um servidor PostgreSQL local para utilizar a configuração online.
+
+---
+
+### ⚡ Como Executar a Aplicação
+
+A aplicação utiliza uma estrutura frontend estática integrada aos serviços do Supabase.
+
+Para executar localmente:
+
+1. Abra a pasta raiz do projeto.
+2. Inicie um servidor HTTP local.
+3. Acesse o endereço disponibilizado pelo servidor.
+4. Realize o login ou cadastro.
+5. Utilize as funcionalidades correspondentes ao perfil autenticado.
+
+---
+
+### 🐳 Execução com Docker
+
+Atualmente, o projeto não utiliza Docker ou Docker Compose para sua execução.
+
+O frontend pode ser executado por meio de um servidor HTTP local, enquanto o banco de dados e os serviços de autenticação são disponibilizados pelo Supabase.
+
+---
+
+## ☁️ Deploy
+
+O sistema pode ser disponibilizado por meio de serviços de hospedagem de aplicações frontend estáticas, como GitHub Pages, Vercel ou Netlify, desde que a configuração de publicação seja compatível com a estrutura do projeto.
+
+O backend e o banco de dados permanecem hospedados no Supabase.
+
+### Publicação e atualizações
+
+- O código-fonte é mantido em um repositório GitHub.
+- A aplicação frontend pode ser hospedada em um serviço de publicação de sites estáticos.
+- Novas alterações podem ser publicadas por meio de commits e atualizações no repositório.
+- O Supabase permanece responsável pelos serviços de autenticação e persistência.
+
+### Configuração
+
+Por se tratar de uma aplicação frontend desenvolvida com HTML, CSS e JavaScript, não é necessário configurar um servidor backend próprio para executar a estrutura atual.
+
+> A publicação online depende da configuração de hospedagem e das credenciais do projeto Supabase.
+
+---
+
+## 📂 Estrutura de Pastas
 
 ```text
-sistema-matriculas/
-│
-├── index.html
-├── README.md
+Matricula/
+├── index.html              # Estrutura principal da aplicação
+├── README.md               # Documentação do projeto
+├── .gitignore              # Arquivos ignorados pelo Git
 │
 ├── css/
-│   ├── style.css
-│   └── ...
+│   └── styles.css          # Estilização das interfaces
 │
 ├── js/
-│   ├── supabase.js
-│   ├── auth.js
-│   ├── matriculas.js
-│   ├── disciplinas.js
-│   └── ...
+│   ├── admin.js            # Funcionalidades administrativas
+│   ├── app.js              # Inicialização da aplicação
+│   ├── auth.js             # Autenticação
+│   ├── config.js           # Configurações
+│   ├── professor.js        # Funcionalidades docentes
+│   ├── student.js           # Funcionalidades dos alunos
+│   ├── supabase-client.js  # Cliente Supabase
+│   └── ui.js               # Manipulação da interface
 │
-├── pages/
-│   ├── aluno/
-│   ├── professor/
-│   └── secretaria/
-│
-├── assets/
-│   ├── images/
-│   └── icons/
-│
-├── database/
-│   ├── ddl.sql
-│   └── dml.sql
+├── sql/
+│   └── schema.sql          # Estrutura do banco de dados
 │
 └── docs/
-    └── assets/
+    ├── diagrama-casos-de-uso.pdf
+    └── diagrama-de-classes.pdf
 ```
 
-> A estrutura acima é ilustrativa e deve ser ajustada para corresponder à organização real do código-fonte.
+---
+
+## 🎥 Demonstração
+
+### 🌐 Aplicação Web
+
+Para melhor visualização, as telas principais podem ser organizadas lado a lado, demonstrando as funcionalidades disponíveis para cada perfil.
+
+| Telas |  | 
+| :---: | :---: |
+| **Login** | **Painel do Aluno** |
+| ![Tela de Login](docs/assets/login.png) | ![Painel do Aluno](docs/assets/dashboard-aluno.png) |
+| **Matrículas** | **Painel do Professor** |
+| ![Tela de Matrículas](docs/assets/matriculas.png) | ![Painel do Professor](docs/assets/dashboard-professor.png) |
+| **Painel Administrativo** | **Gerenciamento de Disciplinas** |
+| ![Painel Administrativo](docs/assets/dashboard-administrador.png) | ![Disciplinas](docs/assets/disciplinas.png) |
+
+> As imagens acima devem ser substituídas por capturas reais da aplicação e adicionadas à pasta `docs/assets/`.
 
 ---
 
-## 📈 Benefícios da Solução
+## 🧪 Testes
 
-- Centralização do processo de matrícula.
-- Melhor organização das preferências acadêmicas.
-- Redução de inconsistências no controle de vagas.
-- Facilidade de acompanhamento das solicitações.
-- Maior organização das atividades da secretaria.
-- Separação de responsabilidades por perfil.
-- Automatização de regras de negócio.
-- Maior integridade e segurança dos dados.
+### Testes Funcionais
+
+A validação do sistema deve considerar as principais funcionalidades e regras de negócio implementadas.
+
+- **Autenticação:** verificação do cadastro, login e acesso conforme perfil.
+- **Matrículas:** validação da seleção de disciplinas prioritárias e alternativas.
+- **Limites:** verificação do limite de 4 prioridades e 2 alternativas.
+- **Capacidade:** validação do limite de 60 alunos por disciplina.
+- **Períodos:** verificação das condições para realização de matrículas.
+- **Cancelamentos:** verificação da atualização dos registros e liberação de vagas.
+- **Administração:** validação do cadastro de cursos, disciplinas e períodos.
+- **Professores:** verificação das disciplinas e alunos associados.
+- **Encerramento:** validação da regra de cancelamento de disciplinas com menos de 3 alunos.
+- **Notificações:** verificação dos registros financeiros simulados.
+- **Segurança:** verificação das permissões e políticas RLS.
+
+### Testes de Compatibilidade
+
+Verificação da apresentação e funcionamento das interfaces em diferentes navegadores e resoluções de tela.
+
+### Ferramentas utilizadas
+
+- **Navegador Web:** execução e verificação das funcionalidades.
+- **DevTools:** inspeção de elementos HTML, estilos CSS, erros no console e comportamento JavaScript.
+- **Supabase Dashboard:** inspeção e validação dos dados.
+- **SQL Editor:** execução e validação de operações SQL.
 
 ---
 
-## 👨‍💻 Equipe de Desenvolvimento
+## 🔗 Documentações Utilizadas
 
-Projeto desenvolvido por:
+Abaixo estão listadas as documentações técnicas e referências utilizadas como apoio no desenvolvimento do projeto.
 
-- **Renato Teixeira Miranda Guimarães**
+- **HTML:** [MDN Web Docs — HTML](https://developer.mozilla.org/pt-BR/docs/Web/HTML)
+- **CSS:** [MDN Web Docs — CSS](https://developer.mozilla.org/pt-BR/docs/Web/CSS)
+- **JavaScript:** [MDN Web Docs — JavaScript](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
+- **Design responsivo:** [MDN Web Docs — Design Responsivo](https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Core/CSS_layout/Responsive_Design)
+- **Bootstrap:** [Bootstrap Documentation](https://getbootstrap.com/docs/5.3/)
+- **Supabase:** [Supabase Documentation](https://supabase.com/docs)
+- **PostgreSQL:** [PostgreSQL Documentation](https://www.postgresql.org/docs/)
+- **Git:** [Git Documentation](https://git-scm.com/doc)
+- **GitHub:** [GitHub Documentation](https://docs.github.com/)
 
-Instituição: **Pontificia Universidade Catolica de Minas Gerais**
+---
 
-Disciplina: **Desenvolvimento de interfaces web**
+## 👥 Autores
 
-Professor: **João Paulo Carneiro Aramuni**
+| 👤 Nome | 🖼️ Foto | :octocat: GitHub | 💼 LinkedIn | 📤 Gmail |
+|---|---|---|---|---|
+| Renato Teixeira Miranda Guimarães | <div align="center"><img src="https://github.com/Servor234/Portifolio/blob/main/Assets/Foto.jpg" width="70px" height="70px"></div> | <div align="center"><a href="https://github.com/Servor234"><img src="https://joaopauloaramuni.github.io/image/github6.png" width="50px" height="50px"></a></div> | <div align="center"><a href="https://www.linkedin.com/in/renato-teixeira-miranda-guimar%C3%A3es-6a26a0417/"><img src="https://joaopauloaramuni.github.io/image/linkedin2.png" width="50px" height="50px"></a></div> | <div align="center"><a href="mailto:teixeirarenato603@gmail.com"><img src="https://joaopauloaramuni.github.io/image/gmail3.png" width="50px" height="50px"></a></div> |
+
+---
+
+## 🙏 Agradecimentos
+
+Em ambiente acadêmico, citar fontes e inspirações é importante para valorizar o aprendizado, a integridade acadêmica e a contribuição da comunidade de desenvolvimento.
+
+Gostaríamos de agradecer aos seguintes canais e pessoas que contribuíram para nossa formação e desenvolvimento do projeto:
+
+- **[Ciência da Computação PUC Minas](https://www.instagram.com/ccpucminas)** — Pelo apoio institucional, estrutura acadêmica e incentivo ao desenvolvimento de projetos.
+- **[Prof. Dr. João Paulo Aramuni](https://github.com/joaopauloaramuni)** — Pelos ensinamentos sobre Engenharia de Software, Arquitetura de Software e boas práticas de desenvolvimento.
+- **[Fernanda Kipper](https://www.instagram.com/kipper.dev/)** — Pelos conteúdos educacionais relacionados ao desenvolvimento de software e tecnologias.
+- **[Rodrigo Branas](https://branas.io/)** — Pelos conteúdos relacionados à arquitetura de software, Clean Code e boas práticas de programação.
+- **[Código Fonte TV](https://codigofonte.tv/)** — Pelo conteúdo educativo, tutoriais e divulgação de tecnologias e conceitos de desenvolvimento.
 
 ---
 
 ## 📄 Licença
 
-Este projeto foi desenvolvido para fins acadêmicos.
+Este projeto foi desenvolvido para fins acadêmicos no contexto da disciplina de Desenvolvimento de Interfaces Web.
 
-Caso seja disponibilizado publicamente, a licença de utilização deverá ser definida conforme as condições estabelecidas pelos autores.
+A utilização, distribuição ou modificação do código deve respeitar os direitos dos autores e as condições eventualmente definidas pelo repositório.
 
 ---
 
 <p align="center">
   Desenvolvido para facilitar e modernizar o processo de matrícula acadêmica. 🎓
 </p>
+
+---
