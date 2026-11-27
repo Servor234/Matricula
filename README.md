@@ -528,10 +528,7 @@ Gostaríamos de agradecer aos seguintes canais e pessoas que contribuíram para 
 ---
 
 ## 📄 Licença
-
-Este projeto foi desenvolvido para fins acadêmicos no contexto da disciplina de Desenvolvimento de Interfaces Web.
-
-A utilização, distribuição ou modificação do código deve respeitar os direitos dos autores e as condições eventualmente definidas pelo repositório.
+Este projeto é distribuído sob a **[Licença MIT](https://github.com/joaopauloaramuni/laboratorio-de-desenvolvimento-de-software/blob/main/LICENSE)**.
 
 ---
 
