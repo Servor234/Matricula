@@ -459,12 +459,12 @@ Para melhor visualização, as telas principais podem ser organizadas lado a lad
 
 | Telas |  | 
 | :---: | :---: |
-| **Login** | **Painel do Aluno** |
-| ![Tela de Login](docs/assets/login.png) | ![Painel do Aluno](docs/assets/dashboard-aluno.png) |
-| **Matrículas** | **Painel do Professor** |
-| ![Tela de Matrículas](docs/assets/matriculas.png) | ![Painel do Professor](docs/assets/dashboard-professor.png) |
+| **Login** | **Painel do Aluno** | **Painel do aluno sem materias** |
+| ![Tela de Login](assets/Login.png) | ![Painel do Aluno](assets/AlunoCM.png) | ![Painel do Aluno Sem materia](assets/AlunoSM.png)|
+| **Cadastro** | **Painel do Professor** | **Painel do Professor com Aluno** |
+| ![Cadastro](assets/Cadastro.png) | ![Painel do Professor](assets/ProfessorCM.png) | ![Painel do Professor Com aluno](assets/ProfessorCMA.png) |
 | **Painel Administrativo** | **Gerenciamento de Disciplinas** |
-| ![Painel Administrativo](docs/assets/dashboard-administrador.png) | ![Disciplinas](docs/assets/disciplinas.png) |
+| ![Painel Administrativo](assets/Admin.png) | ![Disciplinas](assets/Admin2.png) |
 
 > As imagens acima devem ser substituídas por capturas reais da aplicação e adicionadas à pasta `docs/assets/`.
 
