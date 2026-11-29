@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="um-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f3675"/>
+      <stop offset="55%" stop-color="#174ea6"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="um-accent" x1="20" y1="16" x2="44" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4L54 12.5V29.5C54 44.2 44.5 54.8 32 60C19.5 54.8 10 44.2 10 29.5V12.5L32 4Z" fill="url(#um-grad)"/>
+  <path d="M32 6.8L51.2 14.3V29.4C51.2 42.3 42.9 51.8 32 56.8C21.1 51.8 12.8 42.3 12.8 29.4V14.3L32 6.8Z" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+  <path d="M32 16L17 23L32 30L47 23L32 16Z" fill="url(#um-accent)"/>
+  <path d="M22 27.5V35.5C22 38.8 26.5 41.5 32 41.5C37.5 41.5 42 38.8 42 35.5V27.5L32 32.2L22 27.5Z" fill="url(#um-accent)" fill-opacity="0.92"/>
+  <path d="M45 24.2V34.5" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="45" cy="36.2" r="2" fill="#ffffff"/>
+</svg>

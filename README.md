@@ -66,10 +66,11 @@ O projeto foi desenvolvido como atividade acadêmica, aplicando conceitos de des
 - **Autenticação:** cadastro, login e controle de sessão dos usuários.
 - **Gerenciamento de matrículas:** seleção de disciplinas prioritárias e alternativas.
 - **Controle de vagas:** gerenciamento da capacidade máxima das disciplinas.
-- **Gerenciamento acadêmico:** cadastro de cursos, disciplinas e períodos letivos.
+- **Gerenciamento acadêmico:** cadastro e remoção de cursos, cadastro de disciplinas, remoção de alunos (exclusivo da secretaria) e gerenciamento de períodos letivos.
 - **Controle de períodos:** ativação e encerramento de períodos acadêmicos.
 - **Acompanhamento docente:** consulta às disciplinas e alunos matriculados.
-- **Controle administrativo:** gerenciamento das informações acadêmicas.
+- **Controle administrativo:** gerenciamento das informações acadêmicas exclusivamente pelo painel administrativo.
+- **Interface e identidade visual:** layout responsivo com Bootstrap 5, ícones do Bootstrap Icons, tipografia `Plus Jakarta Sans` e logotipo institucional em SVG.
 - **Notificações simuladas:** registro de eventos relacionados às matrículas.
 - **Segurança:** controle de acesso por perfil e políticas de segurança no banco de dados.
 
@@ -108,6 +109,7 @@ As histórias de usuário representam as funcionalidades do sistema a partir da 
 | HU14 | Como secretário, quero associar professores às disciplinas para definir os responsáveis pelas turmas. |
 | HU15 | Como secretário, quero controlar a quantidade de vagas das disciplinas para evitar exceder a capacidade máxima. |
 | HU16 | Como secretário, quero encerrar o período de matrícula e identificar disciplinas com quantidade insuficiente de alunos para aplicar as regras de encerramento. |
+| HU22 | Como secretário, quero remover cursos sem disciplinas vinculadas e remover cadastros de alunos exclusivamente pelo painel administrativo. |
 
 ### ⚙️ Regras e funcionalidades automatizadas
 
@@ -128,7 +130,9 @@ As histórias de usuário representam as funcionalidades do sistema a partir da 
 - **HTML5:** estruturação das páginas e dos componentes.
 - **CSS3:** estilização, posicionamento dos elementos e responsividade.
 - **JavaScript:** manipulação do DOM, gerenciamento de eventos, validações e comunicação com o banco de dados.
-- **Bootstrap 5:** construção de componentes visuais e interfaces responsivas.
+- **Bootstrap 5 e Bootstrap Icons:** construção de componentes visuais, ícones e interfaces responsivas via CDN.
+- **Google Fonts (`Plus Jakarta Sans`):** tipografia moderna carregada via CDN.
+- **SVG (`assets/logo.svg`):** logotipo institucional integrado ao cabeçalho, tela de login e favicon.
 
 ### 🗄️ Back-end e Banco de Dados
 
@@ -190,6 +194,9 @@ Matricula/
 ├── index.html
 ├── README.md
 ├── .gitignore
+│
+├── assets/
+│   └── logo.svg
 │
 ├── css/
 │   └── styles.css
@@ -341,8 +348,10 @@ O projeto utiliza tecnologias frontend e bibliotecas disponibilizadas por meio d
 
 As dependências utilizadas incluem:
 
-- Bootstrap 5.
-- Biblioteca JavaScript do Supabase.
+- Bootstrap 5 (CSS via CDN).
+- Bootstrap Icons (ícones via CDN).
+- Google Fonts (`Plus Jakarta Sans` via CDN).
+- Biblioteca JavaScript do Supabase (`@supabase/supabase-js`).
 
 A conexão com os serviços externos exige acesso à internet.
 
@@ -416,6 +425,9 @@ Matricula/
 ├── README.md               # Documentação do projeto
 ├── .gitignore              # Arquivos ignorados pelo Git
 │
+├── assets/
+│   └── logo.svg            # Logotipo institucional em SVG
+│
 ├── css/
 │   └── styles.css          # Estilização das interfaces
 │
@@ -460,32 +472,116 @@ Para melhor visualização, as telas principais podem ser organizadas lado a lad
 
 ## 🧪 Testes
 
+### Como testar o sistema por perfil de usuário
+
+O sistema possui três perfis com funcionalidades distintas: **Aluno**, **Professor** e **Secretaria (Admin)**. Para verificar cada um, siga os passos abaixo.
+
+---
+
+#### 👨‍🎓 Testando como Aluno
+
+1. Acesse a aplicação e crie uma conta pelo botão **Criar conta**.
+2. Preencha nome completo, e-mail e senha (mínimo 6 caracteres).
+3. O perfil criado terá automaticamente o papel `student`.
+4. Após o login, verifique:
+   - Se há um semestre ativo, as disciplinas disponíveis aparecem listadas.
+   - É possível selecionar até **4 disciplinas como 1ª opção** e até **2 como alternativa**.
+   - As disciplinas escolhidas aparecem na tabela "Minhas escolhas".
+   - O botão **Cancelar** remove a matrícula da disciplina correspondente.
+   - Disciplinas com 60 alunos inscritos aparecem como "Turma lotada".
+   - Disciplinas já selecionadas aparecem com o indicador "Já selecionada".
+
+> **Pré-requisito:** para que o aluno veja disciplinas, é necessário que um admin tenha criado um semestre ativo com disciplinas cadastradas.
+
+---
+
+#### 👨‍🏫 Testando como Professor
+
+1. Crie uma conta normalmente pela tela de **Criar conta**.
+2. Acesse o **Supabase Dashboard → Table Editor → `profiles`**.
+3. Localize o usuário criado e altere o campo `role` de `student` para `professor`.
+4. Faça logout e login novamente na aplicação.
+5. Após o login, verifique:
+   - O painel exibe apenas as disciplinas em que o professor está atribuído como responsável.
+   - Para cada disciplina, é listada a tabela de alunos inscritos com nome, e-mail e tipo de opção.
+   - Disciplinas sem alunos exibem a mensagem "Sem alunos inscritos".
+
+> **Pré-requisito:** o professor precisa estar atribuído a alguma disciplina pelo painel da secretaria.
+
+---
+
+#### 🏢 Testando como Secretaria (Admin)
+
+1. Crie uma conta normalmente pela tela de **Criar conta**.
+2. Acesse o **Supabase Dashboard → Table Editor → `profiles`**.
+3. Localize o usuário e altere o campo `role` para `admin`.
+4. Faça logout e login novamente.
+5. No painel administrativo, verifique:
+
+**Semestres**
+- Crie um semestre preenchendo nome, data de início e data de fim.
+- Clique em **Ativar matrícula** para liberar o período de inscrição dos alunos.
+- Clique em **Encerrar e avaliar** para encerrar o período: disciplinas com menos de 3 alunos são canceladas automaticamente.
+
+**Cursos**
+- Cadastre um curso com nome e créditos totais.
+- Na tabela de cursos, clique em **Remover** para excluir um curso.
+- Se existirem disciplinas vinculadas ao curso, o sistema exibirá uma mensagem de erro impedindo a exclusão.
+
+**Disciplinas**
+- Cadastre uma disciplina informando código, nome, curso, semestre, professor (opcional) e créditos.
+- As disciplinas cadastradas aparecem na tabela inferior com status, professor e contagem de inscritos.
+
+**Alunos**
+- A tabela de alunos lista todos os usuários com papel `student`.
+- Clique em **Remover** para excluir o perfil do aluno (matrículas são removidas em cascata pelo banco de dados).
+
+---
+
 ### Testes Funcionais
 
-A validação do sistema deve considerar as principais funcionalidades e regras de negócio implementadas.
+| Cenário | O que verificar |
+|---|---|
+| Cadastro e login | Conta criada com papel `student`; acesso correto ao painel do aluno. |
+| Seleção de disciplinas | Limite de 4 prioridades e 2 alternativas respeitado. |
+| Capacidade máxima | Disciplinas com 60 inscrições bloqueiam novos alunos. |
+| Cancelamento de matrícula | Vaga liberada e contagem atualizada. |
+| Semestre inativo | Aluno vê mensagem de ausência de período ativo. |
+| Encerramento do período | Disciplinas com menos de 3 alunos são canceladas; semestre marcado como inativo. |
+| Remoção de curso com disciplinas | Operação bloqueada com mensagem de erro. |
+| Remoção de aluno | Perfil e matrículas removidos em cascata. |
+| Acesso por perfil | Professor e aluno não visualizam o painel administrativo. |
+| Segurança (RLS) | Operações realizadas fora do perfil são bloqueadas pelo banco de dados. |
 
-- **Autenticação:** verificação do cadastro, login e acesso conforme perfil.
-- **Matrículas:** validação da seleção de disciplinas prioritárias e alternativas.
-- **Limites:** verificação do limite de 4 prioridades e 2 alternativas.
-- **Capacidade:** validação do limite de 60 alunos por disciplina.
-- **Períodos:** verificação das condições para realização de matrículas.
-- **Cancelamentos:** verificação da atualização dos registros e liberação de vagas.
-- **Administração:** validação do cadastro de cursos, disciplinas e períodos.
-- **Professores:** verificação das disciplinas e alunos associados.
-- **Encerramento:** validação da regra de cancelamento de disciplinas com menos de 3 alunos.
-- **Notificações:** verificação dos registros financeiros simulados.
-- **Segurança:** verificação das permissões e políticas RLS.
+---
 
 ### Testes de Compatibilidade
 
-Verificação da apresentação e funcionamento das interfaces em diferentes navegadores e resoluções de tela.
+Verificação da apresentação e funcionamento das interfaces em diferentes navegadores e resoluções de tela:
+
+- Google Chrome (recomendado)
+- Microsoft Edge
+- Firefox
+- Dispositivos móveis (layout responsivo via Bootstrap 5)
+
+---
 
 ### Ferramentas utilizadas
 
 - **Navegador Web:** execução e verificação das funcionalidades.
-- **DevTools:** inspeção de elementos HTML, estilos CSS, erros no console e comportamento JavaScript.
-- **Supabase Dashboard:** inspeção e validação dos dados.
-- **SQL Editor:** execução e validação de operações SQL.
+- **DevTools (F12):** inspeção de elementos, erros no console e comportamento da aplicação.
+- **Supabase Dashboard:** inspeção e modificação de registros, gerenciamento de perfis e roles.
+- **SQL Editor (Supabase):** execução e validação de operações SQL diretamente no banco.
+
+---
+
+## ⚠️ O que está faltando
+
+Funcionalidades previstas ou desejáveis que ainda não foram implementadas no estado atual do projeto:
+
+| Item | Descrição |
+|---|---|
+| Capturas de tela na documentação | A seção de Demonstração referencia imagens que ainda precisam ser capturadas e adicionadas à pasta `docs/assets/`. |
 
 ---
 
@@ -528,10 +624,7 @@ Gostaríamos de agradecer aos seguintes canais e pessoas que contribuíram para 
 ---
 
 ## 📄 Licença
-
-Este projeto foi desenvolvido para fins acadêmicos no contexto da disciplina de Desenvolvimento de Interfaces Web.
-
-A utilização, distribuição ou modificação do código deve respeitar os direitos dos autores e as condições eventualmente definidas pelo repositório.
+Este projeto é distribuído sob a **[Licença MIT](https://github.com/joaopauloaramuni/laboratorio-de-desenvolvimento-de-software/blob/main/LICENSE)**.
 
 ---
 
