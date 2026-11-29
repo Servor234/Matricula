@@ -453,6 +453,14 @@ Matricula/
 
 ## 🎥 Demonstração
 
+### 🎥 Videos
+
+|  | Telas | |
+| :---: | :---: | :--: |
+| **Aluno** | **Professor** | **Administrador** |
+| ![Tela aluno](assets/AlunoG.gif) | ![Tela professor](assets/ProfessorG.gif) | ![Tela administrador](assets/AdminG.gif)|
+
+
 ### 🌐 Aplicação Web
 
 
@@ -572,15 +580,6 @@ Verificação da apresentação e funcionamento das interfaces em diferentes nav
 
 ---
 
-## ⚠️ O que está faltando
-
-Funcionalidades previstas ou desejáveis que ainda não foram implementadas no estado atual do projeto:
-
-| Item | Descrição |
-|---|---|
-| Capturas de tela na documentação | A seção de Demonstração referencia imagens que ainda precisam ser capturadas e adicionadas à pasta `docs/assets/`. |
-
----
 
 ## 🔗 Documentações Utilizadas
 
