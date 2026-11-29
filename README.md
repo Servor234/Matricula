@@ -455,18 +455,15 @@ Matricula/
 
 ### 🌐 Aplicação Web
 
-Para melhor visualização, as telas principais podem ser organizadas lado a lado, demonstrando as funcionalidades disponíveis para cada perfil.
 
-| Telas |  | 
-| :---: | :---: |
+|  | Telas | |
+| :---: | :---: | :--: |
 | **Login** | **Painel do Aluno** | **Painel do aluno sem materias** |
 | ![Tela de Login](assets/Login.png) | ![Painel do Aluno](assets/AlunoCM.png) | ![Painel do Aluno Sem materia](assets/AlunoSM.png)|
 | **Cadastro** | **Painel do Professor** | **Painel do Professor com Aluno** |
 | ![Cadastro](assets/Cadastro.png) | ![Painel do Professor](assets/ProfessorCM.png) | ![Painel do Professor Com aluno](assets/ProfessorCMA.png) |
 | **Painel Administrativo** | **Gerenciamento de Disciplinas** |
 | ![Painel Administrativo](assets/Admin.png) | ![Disciplinas](assets/Admin2.png) |
-
-> As imagens acima devem ser substituídas por capturas reais da aplicação e adicionadas à pasta `docs/assets/`.
 
 ---
 
