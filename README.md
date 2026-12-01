@@ -9,7 +9,7 @@
     </td>
     <td>
       <div>
-        <img src="assets/LogoSistemadeMatrículas.png" alt="Logo do Projeto" width="120px"/>
+        <img src="assets/LogoSistemadeMatrículas.png" alt="Logo do Projeto" width="800px"/>
       </div>
     </td>
   </tr> 
