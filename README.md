@@ -1,6 +1,20 @@
 # 🎓 Sistema de Matrículas 👨‍💻
 
-> Sistema web para gerenciamento do processo de matrícula acadêmica, permitindo que alunos organizem suas escolhas de disciplinas, professores acompanhem suas turmas e administradores gerenciem cursos, disciplinas, períodos acadêmicos e vagas.
+<table>
+  <tr>
+    <td width="800px">
+      <div align="justify">
+        Sistema web para gerenciamento do processo de matrícula acadêmica, permitindo que alunos organizem suas escolhas de disciplinas, professores acompanhem suas turmas e administradores gerenciem cursos, disciplinas, períodos acadêmicos e vagas.
+      </div>
+    </td>
+    <td>
+      <div>
+        <img src="assets/LogoSistemadeMatrículas.png" alt="Logo do Projeto" width="120px"/>
+      </div>
+    </td>
+  </tr> 
+</table>
+
 
 ---
 
@@ -196,6 +210,18 @@ Matricula/
 ├── .gitignore
 │
 ├── assets/
+│   ├── Admin.png
+|   ├── Admin2.png
+|   ├── AdminG.gif
+|   ├── AlunoCM.png
+|   ├── AlunoG.gif
+|   ├── AlunoSM.png
+|   ├── Cadastro.png
+|   ├── Login.png
+|   ├── logo.svg
+|   ├── ProfessorCM.png
+|   ├── ProfessorCMA.png
+|   ├── ProfessorG.gif
 │   └── logo.svg
 │
 ├── css/
