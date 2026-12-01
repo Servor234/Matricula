@@ -228,6 +228,42 @@ body {
   padding: 2.25rem 1rem;
 }
 
+.pix-qr-box {
+  width: 176px;
+  height: 176px;
+  padding: 0.65rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.pix-qr-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pix-code-input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  background: #f8fafc;
+}
+
+.payment-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.payment-card {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
 #dashboard {
   animation: fadeSlide 0.25s ease-out;
 }

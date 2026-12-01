@@ -86,6 +86,7 @@ O projeto foi desenvolvido como atividade acadêmica, aplicando conceitos de des
 - **Controle administrativo:** gerenciamento das informações acadêmicas exclusivamente pelo painel administrativo.
 - **Interface e identidade visual:** layout responsivo com Bootstrap 5, ícones do Bootstrap Icons, tipografia `Plus Jakarta Sans` e logotipo institucional em SVG.
 - **Notificações simuladas:** registro de eventos relacionados às matrículas.
+- **Pagamentos e cobrança via PIX:** ao finalizar o semestre, a secretaria gera automaticamente um código PIX válido (padrão BACEN EMV BR Code com CRC-16/CCITT-FALSE) e QR Code para cada aluno com disciplinas confirmadas, exibindo na seção de pagamentos do aluno o valor total, o que já foi pago, o saldo que ainda deve ser pago e o histórico de transações.
 - **Segurança:** controle de acesso por perfil e políticas de segurança no banco de dados.
 
 ---
@@ -104,6 +105,7 @@ As histórias de usuário representam as funcionalidades do sistema a partir da 
 | HU04 | Como aluno, quero registrar cada disciplina escolhida como prioridade ou alternativa para organizar minhas opções de matrícula. |
 | HU05 | Como aluno, quero consultar minhas escolhas registradas no semestre ativo para acompanhar as disciplinas selecionadas. |
 | HU06 | Como aluno, quero cancelar uma escolha registrada para remover uma disciplina das minhas opções de matrícula. |
+| HU07 | Como aluno, quero acessar minha seção de pagamentos para visualizar o que já foi pago, o que ainda deve ser pago, copiar meu código PIX válido (ou escanear o QR Code) e avisar a secretaria sobre o pagamento. |
 
 ### 👨‍🏫 Professor
 
@@ -122,8 +124,9 @@ As histórias de usuário representam as funcionalidades do sistema a partir da 
 | HU13 | Como secretário, quero consultar as informações das matrículas para acompanhar o processo de inscrição dos alunos. |
 | HU14 | Como secretário, quero associar professores às disciplinas para definir os responsáveis pelas turmas. |
 | HU15 | Como secretário, quero controlar a quantidade de vagas das disciplinas para evitar exceder a capacidade máxima. |
-| HU16 | Como secretário, quero encerrar o período de matrícula e identificar disciplinas com quantidade insuficiente de alunos para aplicar as regras de encerramento. |
+| HU16 | Como secretário, quero encerrar o período de matrícula, cancelar turmas com menos de 3 alunos e gerar automaticamente cobranças PIX válidas para os alunos matriculados nas disciplinas confirmadas. |
 | HU22 | Como secretário, quero remover cursos sem disciplinas vinculadas e remover cadastros de alunos exclusivamente pelo painel administrativo. |
+| HU23 | Como secretário, quero configurar a chave PIX da instituição e o valor por crédito, além de registrar pagamentos parciais ou totais realizados pelos alunos. |
 
 ### ⚙️ Regras e funcionalidades automatizadas
 
@@ -132,7 +135,7 @@ As histórias de usuário representam as funcionalidades do sistema a partir da 
 | HU17 | Como sistema, quero impedir matrículas que excedam o limite de vagas para garantir a capacidade das turmas. |
 | HU18 | Como sistema, quero validar as matrículas conforme o período acadêmico ativo e as datas autorizadas para respeitar o calendário acadêmico. |
 | HU19 | Como sistema, quero registrar disciplinas alternativas conforme as escolhas dos alunos para organizar suas opções de matrícula. |
-| HU20 | Como sistema, quero gerar notificações financeiras simuladas para registrar eventos relacionados às matrículas. |
+| HU20 | Como sistema, quero gerar notificações financeiras e cobranças PIX válidas (EMV BR Code com CRC-16/CCITT-FALSE) ao encerrar o semestre, atualizando o código PIX para o saldo restante em caso de pagamento parcial. |
 | HU21 | Como sistema, quero restringir o acesso às funcionalidades conforme o perfil do usuário para proteger os dados acadêmicos. |
 
 ---
@@ -145,6 +148,8 @@ As histórias de usuário representam as funcionalidades do sistema a partir da 
 - **CSS3:** estilização, posicionamento dos elementos e responsividade.
 - **JavaScript:** manipulação do DOM, gerenciamento de eventos, validações e comunicação com o banco de dados.
 - **Bootstrap 5 e Bootstrap Icons:** construção de componentes visuais, ícones e interfaces responsivas via CDN.
+- **qrcode-generator:** geração dinâmica do QR Code PIX em SVG no navegador via CDN.
+- **PIX BR Code (EMV / BACEN):** geração e validação de códigos PIX Copia e Cola com cálculo de checksum CRC-16/CCITT-FALSE no PostgreSQL e no frontend.
 - **Google Fonts (`Plus Jakarta Sans`):** tipografia moderna carregada via CDN.
 - **SVG (`assets/logo.svg`):** logotipo institucional integrado ao cabeçalho, tela de login e favicon.
 
@@ -177,8 +182,8 @@ O projeto segue uma arquitetura web composta por páginas HTML, folhas de estilo
 | Componente | Responsabilidade |
 |---|---|
 | HTML | Define a estrutura das interfaces e componentes da aplicação. |
-| CSS | Controla o layout, cores, tipografia e apresentação visual. |
-| JavaScript | Implementa as interações, validações e comunicação com os serviços. |
+| CSS | Controla o layout, cores, tipografia e apresentação visual (incluindo os cartões de pagamento e QR Code PIX). |
+| JavaScript | Implementa as interações, validações, cálculo/validação de BR Code PIX (`js/pix.js`) e comunicação com os serviços. |
 | Bootstrap | Auxilia na construção de interfaces responsivas. |
 | Supabase Client | Realiza a comunicação entre a aplicação e o backend. |
 | Supabase Auth | Gerencia autenticação e sessões. |
@@ -211,18 +216,18 @@ Matricula/
 │
 ├── assets/
 │   ├── Admin.png
-|   ├── Admin2.png
-|   ├── AdminG.gif
-|   ├── AlunoCM.png
-|   ├── AlunoG.gif
-|   ├── AlunoSM.png
-|   ├── Cadastro.png
-|   ├── Login.png
-|   ├── logo.svg
-|   ├── ProfessorCM.png
-|   ├── ProfessorCMA.png
-|   ├── ProfessorG.gif
-│   └── logo.svg
+│   ├── Admin2.png
+│   ├── AdminG.gif
+│   ├── AlunoCM.png
+│   ├── AlunoG.gif
+│   ├── AlunoSM.png
+│   ├── Cadastro.png
+│   ├── Login.png
+│   ├── logo.svg
+│   ├── LogoSistemadeMatrículas.png
+│   ├── ProfessorCM.png
+│   ├── ProfessorCMA.png
+│   └── ProfessorG.gif
 │
 ├── css/
 │   └── styles.css
@@ -232,6 +237,7 @@ Matricula/
 │   ├── app.js
 │   ├── auth.js
 │   ├── config.js
+│   ├── pix.js
 │   ├── professor.js
 │   ├── student.js
 │   ├── supabase-client.js
@@ -378,6 +384,7 @@ As dependências utilizadas incluem:
 - Bootstrap Icons (ícones via CDN).
 - Google Fonts (`Plus Jakarta Sans` via CDN).
 - Biblioteca JavaScript do Supabase (`@supabase/supabase-js`).
+- Biblioteca `qrcode-generator` via CDN (renderização do QR Code PIX).
 
 A conexão com os serviços externos exige acesso à internet.
 
@@ -447,28 +454,42 @@ Por se tratar de uma aplicação frontend desenvolvida com HTML, CSS e JavaScrip
 
 ```text
 Matricula/
-├── index.html              # Estrutura principal da aplicação
+├── index.html              # Estrutura principal da aplicação e carregamento do qrcode-generator
 ├── README.md               # Documentação do projeto
 ├── .gitignore              # Arquivos ignorados pelo Git
 │
 ├── assets/
-│   └── logo.svg            # Logotipo institucional em SVG
+│   ├── Admin.png           # Captura de tela do painel administrativo
+│   ├── Admin2.png          # Captura de tela do gerenciamento de disciplinas
+|   ├── Admin3.png          # Captura de tela do gerenciamento de disciplinas
+│   ├── AdminG.gif          # Demonstração animada do painel administrativo
+│   ├── AlunoCM.png         # Captura de tela do painel do aluno com matérias
+│   ├── AlunoG.gif          # Demonstração animada do painel do aluno
+│   ├── AlunoSM.png         # Captura de tela do painel do aluno sem matérias
+│   ├── Cadastro.png        # Captura de tela da tela de cadastro
+│   ├── Login.png           # Captura de tela da tela de login
+│   ├── logo.svg            # Logotipo institucional em SVG
+│   ├── LogoSistemadeMatrículas.png # Logotipo exibido na documentação
+│   ├── ProfessorCM.png     # Captura de tela do painel do professor
+│   ├── ProfessorCMA.png    # Captura de tela do painel do professor com alunos
+│   └── ProfessorG.gif      # Demonstração animada do painel do professor
 │
 ├── css/
-│   └── styles.css          # Estilização das interfaces
+│   └── styles.css          # Estilização das interfaces, cartões de pagamento e QR Code PIX
 │
 ├── js/
-│   ├── admin.js            # Funcionalidades administrativas
+│   ├── admin.js            # Painel administrativo, configurações PIX, encerramento de semestre e baixa de pagamentos
 │   ├── app.js              # Inicialização da aplicação
 │   ├── auth.js             # Autenticação
-│   ├── config.js           # Configurações
+│   ├── config.js           # Configurações do Supabase
+│   ├── pix.js              # Geração e validação de BR Code PIX (EMV/CRC-16) e renderização de QR Code
 │   ├── professor.js        # Funcionalidades docentes
-│   ├── student.js           # Funcionalidades dos alunos
+│   ├── student.js          # Painel do aluno e seção Pagamentos e PIX (pago, a pagar, QR Code e histórico)
 │   ├── supabase-client.js  # Cliente Supabase
-│   └── ui.js               # Manipulação da interface
+│   └── ui.js               # Helpers de interface e formatação (moeda BRL, datas e mensagens)
 │
 ├── sql/
-│   └── schema.sql          # Estrutura do banco de dados
+│   └── schema.sql          # Reset e criação completa do banco, triggers, funções PIX e políticas RLS
 │
 └── docs/
     ├── diagrama-casos-de-uso.pdf
@@ -496,8 +517,8 @@ Matricula/
 | ![Tela de Login](assets/Login.png) | ![Painel do Aluno](assets/AlunoCM.png) | ![Painel do Aluno Sem materia](assets/AlunoSM.png)|
 | **Cadastro** | **Painel do Professor** | **Painel do Professor com Aluno** |
 | ![Cadastro](assets/Cadastro.png) | ![Painel do Professor](assets/ProfessorCM.png) | ![Painel do Professor Com aluno](assets/ProfessorCMA.png) |
-| **Painel Administrativo** | **Gerenciamento de Disciplinas** |
-| ![Painel Administrativo](assets/Admin.png) | ![Disciplinas](assets/Admin2.png) |
+| **Painel Administrativo** | **Gerenciamento de Pagamento** | **Gerenciamento de alunos** |
+| ![Painel Administrativo](assets/Admin.png) | ![Disciplinas](assets/Admin2.png) | ![Disciplinas](assets/Admin3.png) |
 
 ---
 
@@ -521,6 +542,11 @@ O sistema possui três perfis com funcionalidades distintas: **Aluno**, **Profes
    - O botão **Cancelar** remove a matrícula da disciplina correspondente.
    - Disciplinas com 60 alunos inscritos aparecem como "Turma lotada".
    - Disciplinas já selecionadas aparecem com o indicador "Já selecionada".
+   - Na seção **Pagamentos e PIX** (visível mesmo após o encerramento do semestre), confira:
+     - Os cartões de resumo com **Total cobrado**, **Já pago** e **Ainda deve ser pago**.
+     - As disciplinas confirmadas na cobrança (disciplinas canceladas por baixa procura não são cobradas).
+     - O **QR Code PIX** e o campo **PIX Copia e Cola** com selo de *BR Code válido* e botão **Copiar código PIX**.
+     - O botão **Já paguei via PIX (avisar secretaria)** e o **Histórico de pagamentos realizados**.
 
 > **Pré-requisito:** para que o aluno veja disciplinas, é necessário que um admin tenha criado um semestre ativo com disciplinas cadastradas.
 
@@ -552,7 +578,13 @@ O sistema possui três perfis com funcionalidades distintas: **Aluno**, **Profes
 **Semestres**
 - Crie um semestre preenchendo nome, data de início e data de fim.
 - Clique em **Ativar matrícula** para liberar o período de inscrição dos alunos.
-- Clique em **Encerrar e avaliar** para encerrar o período: disciplinas com menos de 3 alunos são canceladas automaticamente.
+- Clique em **Encerrar e gerar PIX** para encerrar o período: disciplinas com menos de 3 alunos são canceladas automaticamente e cobranças com código PIX válido são geradas para os alunos com disciplinas confirmadas.
+- Caso altere as configurações PIX após o encerramento, clique em **Atualizar PIX** para regenerar os códigos das cobranças em aberto.
+
+**Configurações de Pagamento (PIX) e Pagamentos dos Alunos**
+- Configure a **Chave PIX** da instituição (CPF, CNPJ, e-mail, telefone `+55...` ou chave aleatória), nome do beneficiário, cidade e **valor por crédito**.
+- Na tabela **Pagamentos dos alunos (PIX)**, acompanhe o valor total, quanto já foi pago, quanto falta pagar, o aviso de pagamento enviado pelo aluno e copie o código PIX se necessário.
+- Informe um valor (parcial ou total) e clique em **Baixar** para registrar o pagamento. Em baixas parciais, o sistema gera automaticamente um novo código PIX para o saldo restante.
 
 **Cursos**
 - Cadastre um curso com nome e créditos totais.
@@ -569,6 +601,40 @@ O sistema possui três perfis com funcionalidades distintas: **Aluno**, **Profes
 
 ---
 
+#### 💳 Rotina de Testes — Pagamentos e PIX
+
+> **Pré-requisito de banco de dados:** execute o script [sql/schema.sql](sql/schema.sql) no **SQL Editor** do Supabase (ele limpa a versão anterior do schema `public`, cria as tabelas `pix_settings`, `student_payments` e `payment_transactions`, configura as funções de geração de BR Code PIX e aplica as políticas RLS). Em seguida, promova seu usuário administrador para `role = 'admin'` em `profiles`.
+
+**Fluxo completo (regra padrão com mínimo de 3 alunos por turma):**
+
+1. **Configurar PIX (Admin):** no painel da secretaria, acesse **Configurações de Pagamento (PIX)**, defina a **Chave PIX** (CPF, CNPJ, e-mail, telefone `+55...` ou chave aleatória UUID), nome do beneficiário, cidade e **valor por crédito (R$)** e clique em **Salvar configurações PIX**.
+   - *Dica:* para testar a leitura real no aplicativo do seu banco (sem concluir o pagamento), utilize uma chave PIX real sua.
+2. **Abrir período e matricular alunos:** crie um semestre com a data atual dentro do intervalo Início–Fim, clique em **Ativar matrícula**, cadastre um curso e uma disciplina e realize a matrícula com **3 contas de aluno** nessa mesma disciplina.
+3. **Finalizar semestre e gerar PIX (Admin):** na tabela **Semestres**, clique em **Encerrar e gerar PIX**.
+   - Verifique na seção **Pagamentos dos alunos (PIX)** que cada aluno recebeu uma cobrança com **Total**, **Pago (`R$ 0,00`)**, **A pagar**, status **Pendente** e botão **Copiar PIX**.
+4. **Conferir e validar na visão do Aluno:** faça login como aluno e role até **Pagamentos e PIX** (visível mesmo com o semestre encerrado).
+   - Verifique os cartões **Total cobrado**, **Já pago** e **Ainda deve ser pago**, além das disciplinas confirmadas.
+   - Confira o selo **BR Code válido**, o **QR Code PIX** e clique em **Copiar código PIX** para testar a leitura no **PIX Copia e Cola** do app de um banco (sem confirmar a transferência).
+   - Clique em **Já paguei via PIX (avisar secretaria)** e verifique a confirmação de envio.
+5. **Testar pagamento parcial e quitação total (Admin → Aluno):**
+   - No painel do Admin, verifique o aviso **Aluno avisou pagamento** na tabela **Pagamentos dos alunos (PIX)**.
+   - Informe metade do valor no campo numérico ao lado de **Baixar** e clique em **Baixar**. No painel do aluno, confirme que **Já pago** e **Ainda deve ser pago** foram atualizados, que o **Histórico de pagamentos realizados** registrou a parcela e que um **novo QR Code / código PIX** foi gerado com o valor exato restante.
+   - No painel do Admin, clique novamente em **Baixar** com o restante do valor e confirme que o status muda para **Quitado** em ambos os painéis.
+
+**Atalho rápido (testar com apenas 1 aluno):**
+
+1. Matricule **1 único aluno** na disciplina do semestre ativo.
+2. No painel do Admin, clique em **Encerrar e gerar PIX** (a disciplina ficará como `cancelled` por ter menos de 3 inscritos).
+3. No **Supabase SQL Editor**, execute:
+   ```sql
+   update public.subjects
+   set status = 'active'
+   where enrolled_count >= 1;
+   ```
+4. De volta ao painel do Admin, clique em **Atualizar PIX** na linha do semestre encerrado e siga os passos 4 e 5 acima normalmente.
+
+---
+
 ### Testes Funcionais
 
 | Cenário | O que verificar |
@@ -577,8 +643,10 @@ O sistema possui três perfis com funcionalidades distintas: **Aluno**, **Profes
 | Seleção de disciplinas | Limite de 4 prioridades e 2 alternativas respeitado. |
 | Capacidade máxima | Disciplinas com 60 inscrições bloqueiam novos alunos. |
 | Cancelamento de matrícula | Vaga liberada e contagem atualizada. |
-| Semestre inativo | Aluno vê mensagem de ausência de período ativo. |
-| Encerramento do período | Disciplinas com menos de 3 alunos são canceladas; semestre marcado como inativo. |
+| Semestre inativo | Aluno vê aviso de ausência de período ativo de matrícula e continua visualizando a seção **Pagamentos e PIX**. |
+| Encerramento do período | Disciplinas com menos de 3 alunos são canceladas; semestre marcado como inativo; códigos PIX válidos gerados para alunos com turmas confirmadas. |
+| Pagamento via PIX (aluno) | Seção de pagamento exibe total, valor já pago, saldo a pagar, QR Code, código PIX Copia e Cola válido e histórico de pagamentos. |
+| Baixa parcial e total (admin) | Secretaria registra pagamento parcial ou total; saldo restante é atualizado e um novo código PIX é gerado para o valor restante. |
 | Remoção de curso com disciplinas | Operação bloqueada com mensagem de erro. |
 | Remoção de aluno | Perfil e matrículas removidos em cascata. |
 | Acesso por perfil | Professor e aluno não visualizam o painel administrativo. |

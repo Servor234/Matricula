@@ -24,6 +24,19 @@ window.UI = {
     return value ? new Date(`${value}T00:00:00`).toLocaleDateString('pt-BR') : '—';
   },
 
+  datetime(value) {
+    return value
+      ? new Date(value).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+      : '—';
+  },
+
+  currency(value) {
+    return Number(value || 0).toLocaleString('pt-BR', {
+      style: 'currency',
+      currency: 'BRL'
+    });
+  },
+
   async profile() {
     const { data, error } = await sb
       .from('profiles')

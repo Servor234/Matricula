@@ -1,16 +1,34 @@
 window.StudentView = {
   async render(profile) {
     const root = document.querySelector('#dashboard');
-    const term = await UI.activeTerm();
+    const [term, paymentsRes] = await Promise.all([
+      UI.activeTerm(),
+      sb
+        .from('student_payments')
+        .select('*, terms(name,start_date,end_date,closed_at), payment_transactions(id,amount,method,note,created_at)')
+        .eq('student_id', profile.id)
+        .order('created_at', { ascending: false })
+    ]);
+
+    if (paymentsRes.error) throw paymentsRes.error;
+    const payments = paymentsRes.data || [];
 
     if (!term) {
       root.innerHTML = `
-        <div class="card panel p-5 empty-state">
-          <i class="bi bi-calendar-x fs-1 text-primary d-block mb-3"></i>
-          <h2 class="h4 fw-bold text-dark">Área do aluno</h2>
-          <p class="mb-0">Não há semestre com matrículas ativo no momento. Consulte a secretaria.</p>
+        <div class="page-header">
+          <div>
+            <h2 class="h3 fw-bold mb-1">Olá, ${UI.escape(profile.full_name || 'aluno')}!</h2>
+            <p class="text-secondary mb-0">Acompanhe suas matrículas e situação financeira.</p>
+          </div>
         </div>
+        <div class="card panel p-4 empty-state mb-4">
+          <i class="bi bi-calendar-x fs-2 text-primary d-block mb-2"></i>
+          <h3 class="h5 fw-bold text-dark">Nenhum período de matrícula ativo</h3>
+          <p class="mb-0">Quando a secretaria abrir um novo semestre, as disciplinas disponíveis aparecerão aqui.</p>
+        </div>
+        ${this.renderPaymentsSection(payments)}
       `;
+      this.bindPaymentEvents(root, payments);
       return;
     }
 
@@ -190,6 +208,10 @@ window.StudentView = {
           </div>
         </div>
       </div>
+
+      <div class="mt-4">
+        ${this.renderPaymentsSection(payments)}
+      </div>
     `;
 
     root.querySelectorAll('[data-enroll]').forEach((b) => {
@@ -198,6 +220,235 @@ window.StudentView = {
 
     root.querySelectorAll('[data-cancel]').forEach((b) => {
       b.onclick = () => this.cancel(b.dataset.cancel);
+    });
+
+    this.bindPaymentEvents(root, payments);
+  },
+
+  renderPaymentsSection(payments) {
+    const totalAmount = payments.reduce((acc, p) => acc + Number(p.amount_total || 0), 0);
+    const totalPaid = payments.reduce((acc, p) => acc + Number(p.amount_paid || 0), 0);
+    const totalRemaining = Math.max(Number((totalAmount - totalPaid).toFixed(2)), 0);
+
+    return `
+      <div class="card panel">
+        <div class="card-header py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <h3 class="h5 fw-bold mb-0"><i class="bi bi-qr-code-scan me-2 text-primary"></i>Pagamentos e PIX</h3>
+            <small class="text-secondary">Acompanhe o que já foi pago e o valor restante após o encerramento do semestre.</small>
+          </div>
+          <span class="badge badge-soft rounded-pill">${payments.length} cobrança(s)</span>
+        </div>
+        <div class="card-body">
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="stat">
+                <div>
+                  <div class="text-secondary small fw-medium">Total cobrado</div>
+                  <div class="number">${UI.currency(totalAmount)}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-receipt"></i></div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="stat">
+                <div>
+                  <div class="text-secondary small fw-medium">Já pago</div>
+                  <div class="number text-success">${UI.currency(totalPaid)}</div>
+                </div>
+                <div class="stat-icon text-success bg-success-subtle"><i class="bi bi-check-circle"></i></div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="stat">
+                <div>
+                  <div class="text-secondary small fw-medium">Ainda deve ser pago</div>
+                  <div class="number ${totalRemaining > 0 ? 'text-danger' : 'text-success'}">${UI.currency(totalRemaining)}</div>
+                </div>
+                <div class="stat-icon ${totalRemaining > 0 ? 'text-danger bg-danger-subtle' : 'text-success bg-success-subtle'}">
+                  <i class="bi ${totalRemaining > 0 ? 'bi-exclamation-circle' : 'bi-shield-check'}"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          ${payments.length ? payments.map((p) => {
+            const total = Number(p.amount_total || 0);
+            const paid = Number(p.amount_paid || 0);
+            const remaining = Math.max(Number((total - paid).toFixed(2)), 0);
+            const percent = total > 0 ? Math.min(100, Math.round((paid / total) * 100)) : 100;
+            const subjects = Array.isArray(p.subjects_snapshot) ? p.subjects_snapshot : [];
+            const transactions = [...(p.payment_transactions || [])].sort(
+              (a, b) => new Date(b.created_at) - new Date(a.created_at)
+            );
+            const statusMap = {
+              pending: { label: 'Aguardando pagamento', cls: 'text-bg-warning-subtle text-warning border border-warning-subtle' },
+              partial: { label: 'Pago parcialmente', cls: 'text-bg-info-subtle text-info border border-info-subtle' },
+              paid: { label: 'Quitado', cls: 'text-bg-success-subtle text-success' }
+            };
+            const st = statusMap[p.status] || statusMap.pending;
+            const isValidPix = p.pix_code ? Pix.verifyCrc(p.pix_code) : false;
+
+            return `
+              <div class="payment-card p-3 p-md-4 mb-3">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                  <div>
+                    <h4 class="h6 fw-bold mb-1">
+                      Semestre <span class="badge badge-soft ms-1">${UI.escape(p.terms?.name || '')}</span>
+                    </h4>
+                    <div class="small text-secondary">
+                      ${p.total_credits} crédito(s) confirmado(s) × ${UI.currency(p.credit_value)} por crédito
+                    </div>
+                  </div>
+                  <span class="badge rounded-pill ${st.cls} px-3 py-2">${st.label}</span>
+                </div>
+
+                <div class="row g-2 mb-3 small">
+                  <div class="col-sm-4">
+                    <div class="p-2 rounded bg-light border">
+                      <div class="text-secondary">Valor total</div>
+                      <div class="fw-bold fs-6">${UI.currency(total)}</div>
+                    </div>
+                  </div>
+                  <div class="col-sm-4">
+                    <div class="p-2 rounded bg-success-subtle border border-success-subtle">
+                      <div class="text-success">O que foi pago</div>
+                      <div class="fw-bold fs-6 text-success">${UI.currency(paid)}</div>
+                    </div>
+                  </div>
+                  <div class="col-sm-4">
+                    <div class="p-2 rounded ${remaining > 0 ? 'bg-warning-subtle border border-warning-subtle' : 'bg-light border'}">
+                      <div class="${remaining > 0 ? 'text-dark' : 'text-secondary'}">Ainda deve ser pago</div>
+                      <div class="fw-bold fs-6 ${remaining > 0 ? 'text-danger' : 'text-success'}">${UI.currency(remaining)}</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="progress payment-progress mb-3" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar ${remaining === 0 ? 'bg-success' : 'bg-primary'}" style="width: ${percent}%"></div>
+                </div>
+
+                ${subjects.length ? `
+                  <div class="mb-3">
+                    <div class="small fw-semibold text-secondary mb-2">Disciplinas confirmadas na cobrança:</div>
+                    <div class="d-flex flex-wrap gap-2">
+                      ${subjects.map((s) => `
+                        <span class="badge rounded-pill text-bg-light border text-dark fw-normal px-3 py-2">
+                          <strong>${UI.escape(s.code)}</strong> • ${UI.escape(s.name)} (${s.credits} cr. — ${UI.currency(s.subtotal)})
+                        </span>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+
+                ${remaining > 0 && p.pix_code ? `
+                  <div class="border rounded-3 p-3 bg-light-subtle mt-3">
+                    <div class="d-flex flex-column flex-md-row gap-3 align-items-center align-items-md-start">
+                      <div class="pix-qr-box" data-qr-target="${p.id}"></div>
+                      <div class="flex-grow-1 w-100">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                          <span class="fw-bold text-primary">
+                            <i class="bi bi-lightning-charge-fill me-1"></i>PIX para pagamento do saldo restante (${UI.currency(remaining)})
+                          </span>
+                          ${isValidPix ? '<span class="badge text-bg-success-subtle text-success rounded-pill"><i class="bi bi-patch-check me-1"></i>BR Code válido</span>' : ''}
+                        </div>
+                        <div class="small text-secondary mb-2">
+                          Chave PIX: <code>${UI.escape(p.pix_key)}</code> • TXID: <code>${UI.escape(p.pix_txid)}</code>
+                        </div>
+                        <label class="form-label small fw-semibold text-secondary mb-1">PIX Copia e Cola</label>
+                        <div class="input-group input-group-sm mb-2">
+                          <input type="text" class="form-control pix-code-input" value="${UI.escape(p.pix_code)}" readonly aria-label="Código PIX Copia e Cola">
+                          <button class="btn btn-primary" type="button" data-copy-pix="${UI.escape(p.pix_code)}">
+                            <i class="bi bi-clipboard me-1"></i>Copiar código PIX
+                          </button>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-2">
+                          ${p.student_notified_at
+                            ? `<span class="small text-primary fw-medium"><i class="bi bi-check2-all me-1"></i>Secretaria notificada em ${UI.datetime(p.student_notified_at)}</span>`
+                            : `<button type="button" class="btn btn-sm btn-outline-success" data-notify-payment="${p.id}">
+                                 <i class="bi bi-send-check me-1"></i>Já paguei via PIX (avisar secretaria)
+                               </button>`}
+                          <span class="small text-secondary">Escaneie o QR Code ou cole o código no app do seu banco.</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ` : remaining > 0 ? `
+                  <div class="alert alert-warning d-flex align-items-center gap-2 mb-0 py-2">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <span>Saldo pendente de ${UI.currency(remaining)}. Aguarde a geração do código PIX pela secretaria.</span>
+                  </div>
+                ` : `
+                  <div class="alert alert-success d-flex align-items-center gap-2 mb-0 py-2">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Semestre quitado! Nenhum valor pendente para este período.</span>
+                  </div>
+                `}
+
+                <div class="mt-3 pt-3 border-top">
+                  <div class="small fw-semibold text-secondary mb-2">
+                    <i class="bi bi-clock-history me-1"></i>Histórico de pagamentos realizados
+                  </div>
+                  ${transactions.length ? `
+                    <div class="table-responsive">
+                      <table class="table table-sm mb-0">
+                        <thead>
+                          <tr>
+                            <th>Data</th>
+                            <th>Método</th>
+                            <th>Observação</th>
+                            <th class="text-end">Valor pago</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          ${transactions.map((t) => `
+                            <tr>
+                              <td class="text-secondary">${UI.datetime(t.created_at)}</td>
+                              <td><span class="badge badge-soft text-uppercase">${UI.escape(t.method)}</span></td>
+                              <td class="text-secondary">${UI.escape(t.note || 'Pagamento registrado')}</td>
+                              <td class="text-end fw-semibold text-success">${UI.currency(t.amount)}</td>
+                            </tr>
+                          `).join('')}
+                        </tbody>
+                      </table>
+                    </div>
+                  ` : '<p class="small text-secondary mb-0">Nenhum pagamento registrado até o momento.</p>'}
+                </div>
+              </div>
+            `;
+          }).join('') : `
+            <p class="empty-state mb-0">
+              <i class="bi bi-receipt me-2"></i>Nenhuma cobrança gerada até o momento. Os códigos PIX são gerados quando a secretaria finaliza o semestre.
+            </p>
+          `}
+        </div>
+      </div>
+    `;
+  },
+
+  bindPaymentEvents(root, payments) {
+    payments.forEach((p) => {
+      const remaining = Math.max(Number((Number(p.amount_total || 0) - Number(p.amount_paid || 0)).toFixed(2)), 0);
+      if (remaining > 0 && p.pix_code) {
+        const qrEl = root.querySelector(`[data-qr-target="${p.id}"]`);
+        Pix.renderQr(qrEl, p.pix_code);
+      }
+    });
+
+    root.querySelectorAll('[data-copy-pix]').forEach((b) => {
+      b.onclick = () => Pix.copyCode(b.dataset.copyPix, b);
+    });
+
+    root.querySelectorAll('[data-notify-payment]').forEach((b) => {
+      b.onclick = async () => {
+        const { error } = await sb.rpc('notify_pix_payment', { p_payment_id: b.dataset.notifyPayment });
+        if (error) {
+          UI.appMessage(error.message, 'danger');
+        } else {
+          UI.appMessage('Aviso de pagamento enviado à secretaria.');
+          await App.render();
+        }
+      };
     });
   },
 
