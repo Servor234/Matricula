@@ -2,7 +2,7 @@
 
 <table>
   <tr>
-    <td width="800px">
+    <td width="600px">
       <div align="justify">
         Sistema web para gerenciamento do processo de matrícula acadêmica, permitindo que alunos organizem suas escolhas de disciplinas, professores acompanhem suas turmas e administradores gerenciem cursos, disciplinas, períodos acadêmicos e vagas.
       </div>
